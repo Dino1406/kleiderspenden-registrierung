@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2c3e50;
+    --secondary: #e74c3c;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --light: #ecf0f1;
+    --text: #333;
+    --border: #bdc3c7;
+    --radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: #f5f7fa;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary), #34495e);
+    color: white;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 { font-size: 1.8em; font-weight: 700; }
+
+.global-nav ul { list-style: none; display: flex; gap: 20px; }
+
+.global-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+}
+
+.global-nav a:hover { background: var(--secondary); }
+
+.hero {
+    background: linear-gradient(135deg, var(--secondary), #c0392b);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero-content h2 { font-size: 2.5em; margin-bottom: 15px; }
+.hero-content p { font-size: 1.2em; }
+
+.form-section { padding: 40px 20px; }
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.container h2 { color: var(--primary); margin-bottom: 30px; font-size: 2em; text-align: center; }
+
+.form-step { margin-bottom: 30px; }
+
+.form-step h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 10px;
+}
+
+.radio-group { display: flex; flex-direction: column; gap: 15px; }
+
+.radio-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.radio-label:hover { border-color: var(--secondary); background: rgba(231, 76, 60, 0.05); }
+.radio-label input[type="radio"] { display: none; }
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after { display: block; }
+
+.radio-custom {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    top: 2px;
+    transition: all 0.3s ease;
+}
+
+.radio-custom::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+.radio-text strong { display: block; margin-bottom: 5px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary); }
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1em;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label:hover { background: var(--light); }
+.checkbox-label input[type="checkbox"] { display: none; }
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after { display: block; }
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-custom::after {
+    content: '✓';
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform:

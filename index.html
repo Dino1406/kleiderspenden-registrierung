@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kleiderspenden-Registrierung | Mevic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <h1>🤝 Kleiderspenden-Portal</h1>
+            </div>
+            <nav class="global-nav">
+                <ul>
+                    <li><a href="index.html">🏠 Startseite</a></li>
+                    <li><a href="#about">ℹ️ Über uns</a></li>
+                    <li><a href="#help">❓ Hilfe</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Deine Kleiderspende rettet Leben</h2>
+                <p>Helfe Menschen in Krisenregionen. Registriere deine Spende und wähle selbst, wohin sie gehen soll.</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="container">
+                <h2>📋 Kleiderspende registrieren</h2>
+                <div id="error-message" class="error-box" style="display:none;"></div>
+
+                <form id="donation-form">
+
+                    <!-- SCHRITT 1 -->
+                    <div class="form-step" id="step1">
+                        <h3>📦 Schritt 1: Wie möchtest du deine Kleider abgeben?</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="delivery-type" value="pickup">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">
+                                    <strong>🚐 Abholung</strong><br>
+                                    <small>Das Sammelfahrzeug kommt zu dir nach Hause (nur München)</small>
+                                </span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="delivery-type" value="store">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">
+                                    <strong>🏪 Übergabe an der Geschäftsstelle</strong><br>
+                                    <small>Bring deine Kleider persönlich vorbei</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SCHRITT 2 -->
+                    <div class="form-step" id="step2" style="display:none;">
+                        <h3>📍 Schritt 2: Abholadresse</h3>
+                        <div class="form-group">
+                            <label for="street">Straße und Hausnummer *</label>
+                            <input type="text" id="street" name="street" placeholder="z.B. Maximilianstraße 10">
+                            <small class="error" id="street-error"></small>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="postal">Postleitzahl *</label>
+                                <input type="text" id="postal" name="postal" placeholder="z.B. 80331" maxlength="5">
+                                <small class="error" id="postal-error"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Stadt *</label>
+                                <input type="text" id="city" name="city" placeholder="München">
+                                <small class="error" id="city-error"></small>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            ℹ️ <strong>Hinweis:</strong> Wir holen nur in München ab. Deine PLZ muss mit 8 beginnen (z.B. 80331, 81234).
+                        </div>
+                    </div>
+
+                    <!-- SCHRITT 3 -->
+                    <div class="form-step" id="step3" style="display:none;">
+                        <h3>👕 Schritt 3: Art der Kleidung *</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="shirts">
+                                <span class="checkbox-custom"></span>
+                                T-Shirts und Hemden
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="pants">
+                                <span class="checkbox-custom"></span>
+                                Hosen und Jeans
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="jackets">
+                                <span class="checkbox-custom"></span>
+                                Jacken und Mäntel
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="shoes">
+                                <span class="checkbox-custom"></span>
+                                Schuhe
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="underwear">
+                                <span class="checkbox-custom"></span>
+                                Unterwäsche und Socken
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="clothing-type" value="kids">
+                                <span class="checkbox-custom"></span>
+                                Kinderkleidung
+                            </label>
+                        </div>
+                        <small class="error" id="clothing-error"></small>
+                    </div>
+
+                    <!-- SCHRITT 4 -->
+                    <div class="form-step" id="step4" style="display:none;">
+                        <h3>🌍 Schritt 4: Wähle ein Krisengebiet *</h3>
+                        <div class="crisis-area-grid">
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="ukraine">
+                                <div class="card-content">
+                                    <span class="flag">🇺🇦</span>
+                                    <h4>Ukraine</h4>
+                                    <p>Krisengebiet seit 2022</p>
+                                    <small>Bedarf: Sehr hoch</small>
+                                </div>
+                            </label>
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="syria">
+                                <div class="card-content">
+                                    <span class="flag">🇸🇾</span>
+                                    <h4>Syrien</h4>
+                                    <p>Langandauernde Krise</p>
+                                    <small>Bedarf: Sehr hoch</small>
+                                </div>
+                            </label>
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="venezuela">
+                                <div class="card-content">
+                                    <span class="flag">🇻🇪</span>
+                                    <h4>Venezuela</h4>
+                                    <p>Humanitäre Notlage</p>
+                                    <small>Bedarf: Hoch</small>
+                                </div>
+                            </label>
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="afghanistan">
+                                <div class="card-content">
+                                    <span class="flag">🇦🇫</span>
+                                    <h4>Afghanistan</h4>
+                                    <p>Wirtschaftliche Krise</p>
+                                    <small>Bedarf: Hoch</small>
+                                </div>
+                            </label>
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="yemen">
+                                <div class="card-content">
+                                    <span class="flag">🇾🇪</span>
+                                    <h4>Jemen</h4>
+                                    <p>Bewaffneter Konflikt</p>
+                                    <small>Bedarf: Sehr hoch</small>
+                                </div>
+                            </label>
+                            <label class="crisis-card">
+                                <input type="radio" name="crisis-area" value="somalia">
+                                <div class="card-content">
+                                    <span class="flag">🇸🇴</span>
+                                    <h4>Somalia</h4>
+                                    <p>Dürre und Konflikt</p>
+                                    <small>Bedarf: Sehr hoch</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SCHRITT 5 -->
+                    <div class="form-step" id="step5" style="display:none;">
+                        <h3>📱 Schritt 5: Kontaktinformationen</h3>
+                        <div class="form-group">
+                            <label for="name">Vollständiger Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Vor- und Nachname">
+                            <small class="error" id="name-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail-Adresse *</label>
+                            <input type="email" id="email" name="email" placeholder="deine@email.de">
+                            <small class="error" id="email-error"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefonnummer (optional)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+49 123 456789">
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <input type="checkbox" id="terms" name="terms" style="width:18px; height:18px; margin-right:10px; cursor:pointer;">
+                            <label for="terms" style="display:inline; font-weight:normal; cursor:pointer;">
+                                Ich akzeptiere die <a href="#terms">Datenschutzerklärung</a> und <a href="#terms">Nutzungsbedingungen</a>
+                            </label>
+                            <small class="error" id="terms-error"></small>
+                        </div>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="form-buttons">
+                        <button type="button" id="prev-btn" class="btn btn-secondary" style="display:none;">⬅️ Zurück</button>
+                        <button type="button" id="next-btn" class="btn btn-primary">Weiter ➡️</button>
+                        <button type="submit" id="submit-btn" class="btn btn-success" style="display:none;">✅ Spende registrieren</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: #2c3e50; color: white; padding: 30px 20px; margin-top: 60px; text-align: center;">
+        <h4>Mevic - Gemeinnütziger Verein</h4>
+        <p>Geschäftsstelle: Maximilianstraße 1, 80539 München</p>
+        <p>☎️ +49 089 676767 | 📧 dinosaurier@verein.de</p>
+        <br>
+        <a href="#impressum" style="color:#3498db;">Impressum</a> |
+        <a href="#datenschutz" style="color:#3498db;"> Datenschutz</a> |
+        <a href="#contact" style="color:#3498db;"> Kontakt</a>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
